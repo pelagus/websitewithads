@@ -25,13 +25,15 @@ In [a Firefox for Android recording](https://websitewithads.com/android/#firefox
 
 Use this for repeatable checks of the page’s simulated states. [`check.mjs`](./check.mjs) starts a temporary Chromium profile without your extensions. It visits only the [sample](https://websitewithads.com/en/?mode=sample) and [simulated blocking](https://websitewithads.com/en/?mode=blocked) pages and rejects third-party page requests.
 
+Before the page scripts run, the example opts out of site analytics for `websitewithads.com` in that temporary profile. Use the live test above to check your own ad blocker or DNS settings.
+
 With Git, Node.js 20+ and npm installed, run these commands in a terminal.
 
 ```sh
 git clone https://github.com/pelagus/websitewithads.git
 cd websitewithads
 npm install --no-save playwright@1.66.1
-npx playwright install chromium
+npx playwright install --only-shell chromium
 node check.mjs
 ```
 
@@ -42,7 +44,7 @@ node check.mjs
 | `sample` | 4 × `filled` | The page marked each sample slot as filled. |
 | `blocked` | 4 × `disabled` | The simulation deliberately removed all four samples. |
 
-A nonzero exit means the check failed. If Chromium is missing, repeat `npx playwright install chromium`. For a timeout or unexpected state, open the two simulation links above to check that the pages load.
+A nonzero exit means the check failed, including if either page tries to contact a third party. If the Chromium headless shell is missing, repeat `npx playwright install --only-shell chromium`. For a timeout or unexpected state, open the two simulation links above to check that the pages load.
 
 ## Interpret results with an LLM
 

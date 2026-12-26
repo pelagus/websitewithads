@@ -24,6 +24,9 @@ try {
     externalOrigins.add(requestOrigin);
     return route.abort();
   });
+  await context.addInitScript(siteOrigin => {
+    if (location.origin === siteOrigin) localStorage.setItem('site-analytics-choice', 'no');
+  }, origin);
   const page = await context.newPage();
   for (const [mode, expected] of [['sample', 'filled'], ['blocked', 'disabled']]) {
     const url = `${origin}/en/?mode=${mode}`;
