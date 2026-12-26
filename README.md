@@ -32,7 +32,7 @@ With Git, Node.js 20+ and npm installed, run these commands in a terminal.
 ```sh
 git clone https://github.com/pelagus/websitewithads.git
 cd websitewithads
-npm install --no-save playwright@1.66.1
+npm install --prefix . --no-save playwright@1.66.1
 npx playwright install --only-shell chromium
 node check.mjs
 ```
